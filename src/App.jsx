@@ -7,10 +7,8 @@ export default function App() {
     <main className={`${styles.stage} theme-dark`}>
       <div className={styles.blob} aria-hidden="true" />
       <div className={`container ${styles.content}`}>
-        <h1 className={styles.line}>
-          We love doing <span className={styles.blue}>different things,</span> and doing things{' '}
-          <span className={styles.orange}>differently.</span>
-        </h1>
+        <h1 className="sr-only">Paperboat Design Studios</h1>
+        <p className={styles.eyebrow}>MUMBAI • 2D/3D ANIMATION • LIVE ACTION • GENERATIVE AI</p>
         <p className={styles.lead}>
           From Venice-acclaimed hand-painted cinema to AI-driven brand worlds — 15+ years of visual
           storytelling by Paperboat Design Studios.

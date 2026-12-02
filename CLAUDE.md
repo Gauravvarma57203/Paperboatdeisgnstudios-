@@ -34,7 +34,7 @@ src/
 ## Design source (decided 2 Dec 2026 — overrides docs/BRIEF.md where they differ)
 - **Look, layout and animations come from `reference/original.html`** (the user's design). Port its sections, motion and effects to React faithfully. `docs/BRIEF.md` still supplies the content, the Vimeo rules and the quality bar.
 - **Fonts (Netflix-style):** headings in **Bebas Neue** (`--f-display`), body/UI in **Inter** (`--f-body`), small labels may keep **JetBrains Mono** (`--f-mono`), all from Google Fonts. This replaces the HTML's Cormorant Garamond / Plus Jakarta Sans. Never bundle Netflix Sans.
-- **Hero has no big headline.** Only a small one-line title "We love doing different things, and doing things differently." plus the lead "From Venice-acclaimed hand-painted cinema to AI-driven brand worlds — 15+ years of visual storytelling by Paperboat Design Studios." Buttons and meta row stay. The video and the effects carry the hero.
+- **Hero has no headline.** Do NOT show "We love doing different things, and doing things differently." Hero text is only the small typed eyebrow "MUMBAI • 2D/3D ANIMATION • LIVE ACTION • GENERATIVE AI" plus the lead "From Venice-acclaimed hand-painted cinema to AI-driven brand worlds — 15+ years of visual storytelling by Paperboat Design Studios." Buttons and meta row stay. A visually hidden `<h1>` ("Paperboat Design Studios") keeps SEO/accessibility. The video and the effects carry the hero.
 - **Navbar is `position: fixed` and always visible** (do NOT port the HTML's hide-on-scroll "tucked" behaviour).
 - **Directors order:** Soumitra Ranade → Aashish Mall → Mayank Patel.
 - Use the HTML's colour palettes (dark `#06080B…`, light cream `#F6F2EA…`) and brand colours.

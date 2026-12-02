@@ -1,6 +1,6 @@
 # Paperboat Design Studios — Website Brief
 
-> **Update 2 Dec 2026:** the visual design now follows `reference/original.html` (see CLAUDE.md → "Design source"). Where this brief's look differs (Apple single-font typography, centred section headers, big hero headline, white light theme, awards as cards), the HTML wins, with these changes: Bebas Neue + Inter fonts, a small one-line hero title, an always-visible navbar, and directors ordered Soumitra → Aashish → Mayank. This brief still governs content, Vimeo handling and the quality bar.
+> **Update 2 Dec 2026:** the visual design now follows `reference/original.html` (see CLAUDE.md → "Design source"). Where this brief's look differs (Apple single-font typography, centred section headers, big hero headline, white light theme, awards as cards), the HTML wins, with these changes: Bebas Neue + Inter fonts, no hero headline (only the "MUMBAI • 2D/3D ANIMATION • LIVE ACTION • GENERATIVE AI" eyebrow + lead), an always-visible navbar, and directors ordered Soumitra → Aashish → Mayank. This brief still governs content, Vimeo handling and the quality bar.
 
 ## 1. Goal
 A flagship, production-grade portfolio site for Paperboat Design Studios Pvt. Ltd., Mumbai — an established, award-winning studio (2D/3D animation, feature films, live-action TVCs, generative AI). It must feel premium, calm and precise, like apple.com: big confident type, generous whitespace, centred and symmetric layouts, smooth but restrained motion. Videos are the hero of the site and must play from Vimeo.

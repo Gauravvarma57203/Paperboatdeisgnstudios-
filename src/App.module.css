@@ -19,12 +19,14 @@
 
 .content { position: relative; }
 
-.line {
-  font-size: var(--t-hero-line);
-  max-width: 22em;
+.eyebrow {
+  display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap;
+  font-family: var(--f-mono);
+  font-size: var(--t-label);
+  letter-spacing: .26em;
+  color: var(--accent-text);
 }
-.blue { color: var(--brand-blue); }
-.orange { color: var(--brand-orange-light); }
+.eyebrow::before { content: ''; width: 42px; height: 1px; background: currentColor; }
 
 .lead {
   margin-top: var(--s-4);
