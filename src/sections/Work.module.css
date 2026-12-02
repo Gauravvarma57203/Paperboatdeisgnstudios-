@@ -1,0 +1,73 @@
+.section { position: relative; padding-block: var(--section-pad); background: var(--bg-secondary); }
+
+/* ---- Segmented filter (centred; a swipeable row on phones) ---- */
+.filterWrap { display: flex; justify-content: center; margin-top: var(--s-8); }
+.filters {
+  position: relative;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-1);
+  width: fit-content; max-width: 100%;
+  padding: 5px;
+  border: 1px solid var(--border); border-radius: var(--r-xl);
+  background: var(--bg-primary);
+}
+.fbtn {
+  position: relative; z-index: 1;
+  display: inline-flex; align-items: center; gap: var(--s-2);
+  padding: 10px var(--s-4); border-radius: var(--r-pill);
+  font-size: 13px; font-weight: 500; white-space: nowrap;
+  color: var(--text-dim);
+  transition: color .35s;
+}
+.fbtn:hover { color: var(--text); }
+.c {
+  min-width: 24px; padding: 2px 7px; border-radius: var(--r-pill);
+  font-family: var(--f-mono); font-size: var(--t-caption); text-align: center;
+  background: var(--border);
+  transition: background .35s;
+}
+.active, .active:hover { color: #fff; }
+.active .c { background: rgba(255, 255, 255, .22); }
+.ind {
+  position: absolute; z-index: 0;
+  border-radius: var(--r-pill);
+  background: var(--brand-blue);
+  box-shadow: 0 8px 24px -8px rgba(27, 161, 210, .8);
+  transition: left .6s var(--ease), top .6s var(--ease), width .6s var(--ease), height .6s var(--ease);
+}
+
+@media (max-width: 640px) {
+  .filterWrap { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
+  .filters {
+    flex-wrap: nowrap; justify-content: flex-start;
+    overflow-x: auto; overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent);
+  }
+  .filters::-webkit-scrollbar { display: none; }
+}
+
+/* ---- Grid: 3 / 2 / 1 equal columns, incomplete last row centred ---- */
+.grid {
+  --cols: 3;
+  --gap-x: var(--s-5);
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: var(--s-7) var(--gap-x);
+  margin-top: var(--s-7);
+}
+.grid > * { flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap-x)) / var(--cols)); min-width: 0; }
+@media (max-width: 1060px) { .grid { --cols: 2; } }
+@media (max-width: 640px) { .grid { --cols: 1; } }
+
+/* ---- Footer row + spec note ---- */
+.foot {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-4);
+  margin-top: var(--s-8); padding-top: var(--s-5);
+  border-top: 1px solid var(--border);
+  font-family: var(--f-mono); font-size: var(--t-label); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--text-faint);
+}
+.foot b { color: var(--text); font-weight: 500; }
+@media (hover: none) { .hint { display: none; } }
+.note { margin-top: var(--s-4); font-size: 12.5px; color: var(--text-faint); }
+.noteMark { color: var(--brand-orange-light); }
