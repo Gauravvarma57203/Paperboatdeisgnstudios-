@@ -2,7 +2,7 @@
    BASE — reset, typography helpers, shared keyframes
    ========================================================= */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); -webkit-text-size-adjust: 100%; }
 body {
   font-family: var(--f-body);
   font-size: var(--t-body);
@@ -28,6 +28,15 @@ h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 400; letter-spacing
 .container { width: min(var(--container), 100% - 2 * var(--gutter)); margin-inline: auto; }
 .mono { font-family: var(--f-mono); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Keyboard "skip to content" link — visible only when focused */
+.skip-link {
+  position: fixed; top: var(--s-2); left: var(--s-2); z-index: calc(var(--z-nav) + 10);
+  padding: var(--s-2) var(--s-4); border-radius: var(--r-pill);
+  background: var(--brand-blue); color: #fff; font-size: var(--t-small); font-weight: 600;
+  transform: translateY(-200%); transition: transform .3s var(--ease);
+}
+.skip-link:focus-visible { transform: none; }
 
 /* Film grain overlay */
 body::before {

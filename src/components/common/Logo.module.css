@@ -1,0 +1,37 @@
+.brand { display: inline-flex; align-items: center; gap: var(--s-3); }
+
+.emblem { width: 50px; height: 40px; flex: none; transition: transform .7s var(--ease); }
+.brand:hover .emblem { transform: rotate(-8deg) translateY(-3px); }
+
+.fish { transition: transform .7s var(--ease); transform-box: fill-box; transform-origin: center; }
+.brand:hover .fish { transform: translateX(-3px) rotate(-10deg); }
+
+.wordmark b {
+  display: block;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: 24px;
+  letter-spacing: .16em;
+  line-height: 1;
+}
+.wordmark small {
+  display: block;
+  margin-top: 3px;
+  font-size: 7px;
+  letter-spacing: .5em;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .wordmark small { display: none; }
+}
+@media (max-width: 520px) {
+  .brand { gap: var(--s-2); }
+  .emblem { width: 40px; height: 32px; }
+  .wordmark b { font-size: 20px; letter-spacing: .1em; }
+}
+/* Very narrow phones: emblem only (the link keeps its aria-label) */
+@media (max-width: 350px) {
+  .wordmark { display: none; }
+}

@@ -1,0 +1,17 @@
+.swim {
+  position: absolute; left: 0; z-index: 1;
+  pointer-events: none;
+  animation: swim linear infinite;
+}
+.fish { animation: wiggle 1.4s ease-in-out infinite; }
+
+.rev { animation-name: swimRev; }
+.rev .fish { animation-name: wiggleRev; }
+
+@keyframes swim { from { transform: translateX(-10vw); } to { transform: translateX(110vw); } }
+@keyframes swimRev { from { transform: translateX(110vw); } to { transform: translateX(-10vw); } }
+@keyframes wiggle { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-10px) rotate(6deg); } }
+@keyframes wiggleRev {
+  0%, 100% { transform: scaleX(-1) translateY(0) rotate(-6deg); }
+  50% { transform: scaleX(-1) translateY(-10px) rotate(6deg); }
+}

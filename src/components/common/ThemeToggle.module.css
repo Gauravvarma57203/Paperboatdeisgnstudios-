@@ -1,0 +1,14 @@
+.tt svg { width: 20px; height: 20px; overflow: visible; }
+
+.core { transform-box: fill-box; transform-origin: center; transition: transform .7s var(--ease); fill: currentColor; }
+.cut { transition: transform .7s var(--ease); }
+.rays { transform-box: fill-box; transform-origin: center; transition: transform .7s var(--ease), opacity .5s; stroke: currentColor; }
+
+/* Dark → full moon */
+:global([data-theme="dark"]) .core { transform: scale(1); }
+:global([data-theme="dark"]) .rays { opacity: 0; transform: rotate(-90deg) scale(.4); }
+
+/* Light → sun */
+:global([data-theme="light"]) .core { transform: scale(.55); }
+:global([data-theme="light"]) .cut { transform: translate(12px, -12px); }
+:global([data-theme="light"]) .rays { opacity: 1; transform: rotate(0) scale(1); }

@@ -1,0 +1,9 @@
+/* Round 44px icon button (theme toggle, burger). */
+.iconBtn {
+  width: 44px; height: 44px; flex: none;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  display: grid; place-items: center;
+  transition: border-color .3s, background .3s, transform .4s var(--ease);
+}
+.iconBtn:hover { border-color: var(--brand-blue); background: var(--brand-blue-glow); }

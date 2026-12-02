@@ -1,0 +1,22 @@
+.head {
+  display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap;
+  gap: var(--s-6);
+}
+
+.label {
+  display: flex; align-items: center; gap: var(--s-3);
+  font-family: var(--f-mono);
+  font-size: var(--t-label); letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.label::after { content: ''; width: 60px; height: 1px; background: var(--border-strong); }
+.n { color: var(--brand-blue); }
+
+.title {
+  margin-top: var(--s-5);
+  max-width: 14em;
+  font-size: var(--t-section);
+}
+
+.lede { max-width: 560px; font-size: var(--t-lead); color: var(--text-dim); }

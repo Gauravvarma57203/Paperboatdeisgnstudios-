@@ -1,0 +1,25 @@
+.totop {
+  position: fixed;
+  right: calc(22px + env(safe-area-inset-right, 0px));
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  z-index: var(--z-totop);
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  display: grid; place-items: center;
+  opacity: 0; pointer-events: none;
+  transform: translateY(20px) scale(.8);
+  transition: opacity .5s, transform .6s var(--ease);
+}
+.show { opacity: 1; pointer-events: auto; transform: none; }
+
+.ring { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); transform: rotate(-90deg); }
+.ring circle {
+  fill: none; stroke: var(--brand-blue); stroke-width: 2;
+  stroke-dasharray: 170; stroke-dashoffset: calc(170 - 170 * var(--p, 0));
+}
+
+.boat { width: 28px; transition: transform .6s var(--ease); }
+.totop:hover .boat { transform: translateY(-4px) rotate(-8deg); }

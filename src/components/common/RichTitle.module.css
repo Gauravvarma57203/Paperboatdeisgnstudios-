@@ -1,0 +1,4 @@
+/* Bebas Neue has no italic, so highlights use colour only (no faux-italic). */
+.blue, .orange { font-style: normal; }
+.blue { color: var(--brand-blue); }
+.orange { color: var(--brand-orange-light); }

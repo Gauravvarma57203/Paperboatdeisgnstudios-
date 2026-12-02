@@ -1,20 +1,40 @@
-import styles from './App.module.css';
+import BackToTop from './components/common/BackToTop.jsx';
+import Sprite from './components/common/Sprite.jsx';
+import Footer from './components/layout/Footer.jsx';
+import Navbar from './components/layout/Navbar.jsx';
+import { ThemeProvider } from './context/ThemeContext.jsx';
+import { ABOUT, SECTIONS } from './data/site.js';
+import useInitialHash from './hooks/useInitialHash.js';
+import Hero from './sections/Hero.jsx';
+import SectionPlaceholder from './sections/SectionPlaceholder.jsx';
 
-/* Phase 1 placeholder: proves the build, fonts, tokens and theme work.
-   Real sections replace this from Phase 3 onward. */
+/* Page order (agreed): Hero · Who We Are · Spotlight · Work · Capabilities · Directors · Awards · Contact.
+   Backgrounds alternate primary / secondary. */
+const PLACEHOLDERS = [
+  { id: 'about', header: { n: ABOUT.n, label: ABOUT.label, title: ABOUT.title }, alt: true, phase: 6 },
+  { id: 'spotlight', header: SECTIONS.spotlight, phase: 6 },
+  { id: 'work', header: SECTIONS.work, alt: true, phase: 4 },
+  { id: 'capabilities', header: SECTIONS.capabilities, phase: 6 },
+  { id: 'directors', header: SECTIONS.directors, alt: true, phase: 6 },
+  { id: 'awards', header: SECTIONS.awards, phase: 6 },
+  { id: 'contact', header: SECTIONS.contact, alt: true, phase: 7 },
+];
+
 export default function App() {
+  useInitialHash();
   return (
-    <main className={`${styles.stage} theme-dark`}>
-      <div className={styles.blob} aria-hidden="true" />
-      <div className={`container ${styles.content}`}>
-        <h1 className="sr-only">Paperboat Design Studios</h1>
-        <p className={styles.eyebrow}>MUMBAI • 2D/3D ANIMATION • LIVE ACTION • GENERATIVE AI</p>
-        <p className={styles.lead}>
-          From Venice-acclaimed hand-painted cinema to AI-driven brand worlds — 15+ years of visual
-          storytelling by Paperboat Design Studios.
-        </p>
-        <p className={styles.note}>Phase 1 scaffold · Bebas Neue + Inter</p>
-      </div>
-    </main>
+    <ThemeProvider>
+      <Sprite />
+      <a href="#main" className="skip-link">Skip to content</a>
+      <Navbar />
+      <main id="main">
+        <Hero />
+        {PLACEHOLDERS.map((p) => (
+          <SectionPlaceholder key={p.id} {...p} />
+        ))}
+      </main>
+      <Footer />
+      <BackToTop />
+    </ThemeProvider>
   );
 }

@@ -1,9 +1,8 @@
-.stage {
+.hero {
   position: relative;
   min-height: 100svh;
-  display: flex;
-  align-items: flex-end;
-  padding-block: var(--s-10);
+  display: flex; align-items: flex-end;
+  padding-block: calc(var(--nav-h) + var(--s-9)) var(--s-10);
   overflow: hidden;
   isolation: isolate;
   background: var(--bg-primary);
@@ -22,8 +21,7 @@
 .eyebrow {
   display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap;
   font-family: var(--f-mono);
-  font-size: var(--t-label);
-  letter-spacing: .26em;
+  font-size: var(--t-label); letter-spacing: .26em;
   color: var(--accent-text);
 }
 .eyebrow::before { content: ''; width: 42px; height: 1px; background: currentColor; }
@@ -33,13 +31,4 @@
   max-width: 600px;
   font-size: var(--t-hero-lead);
   color: var(--text-dim);
-}
-
-.note {
-  margin-top: var(--s-7);
-  font-family: var(--f-mono);
-  font-size: var(--t-label);
-  letter-spacing: var(--tr-label);
-  text-transform: uppercase;
-  color: var(--text-faint);
 }
