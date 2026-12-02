@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paperboat Design Studios — Animation, Film &amp; Generative AI · Mumbai</title>
+    <meta
+      name="description"
+      content="Paperboat Design Studios Pvt. Ltd. — Mumbai's award-winning studio for 2D/3D animation, feature films, live-action TVCs and generative AI storytelling since 2011."
+    />
+    <meta name="theme-color" content="#06080B" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <script>
+      /* Theme + JS flag before first paint (no flash). Default is dark. */
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        try {
+          var t = localStorage.getItem('pb-theme');
+          if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://player.vimeo.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,111 @@
+/* =========================================================
+   DESIGN TOKENS — ported from reference/original.html
+   Fonts: Bebas Neue (display) + Inter (body) + JetBrains Mono (labels)
+   ========================================================= */
+@property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@property --sweep { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+:root {
+  /* Brand */
+  --brand-blue: #1BA1D2;
+  --brand-blue-deep: #0077A8;
+  --brand-blue-glow: rgba(27, 161, 210, 0.25);
+  --brand-orange: #C84B28;
+  --brand-orange-light: #E0633E;
+  --wa-green: #25D366;
+
+  /* Motion */
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --ease-io: cubic-bezier(.65, 0, .35, 1);
+
+  /* Fonts */
+  --f-display: 'Bebas Neue', 'Noto Sans Devanagari', Impact, 'Arial Narrow', sans-serif;
+  --f-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+
+  /* Type scale (Bebas runs tall + narrow, so display sizes are generous) */
+  --t-hero-line: clamp(28px, 3.4vw, 48px);   /* the single small hero line */
+  --t-hero-lead: clamp(15px, 1.2vw, 18px);
+  --t-section: clamp(48px, 6.4vw, 104px);
+  --t-sub: clamp(34px, 3.6vw, 56px);
+  --t-card: clamp(26px, 2.2vw, 34px);
+  --t-lead: clamp(16px, 1.25vw, 18px);
+  --t-body: 16px;
+  --t-small: 14px;
+  --t-label: 11px;
+  --t-caption: 10.5px;
+
+  --tr-display: .02em;   /* Bebas likes a little air */
+  --tr-label: .2em;
+
+  /* 8-point spacing scale */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+
+  /* Layout */
+  --container: 1320px;
+  --gutter: clamp(20px, 4vw, 56px);
+  --section-pad: clamp(96px, 12vw, 170px);
+  --grid-gap: clamp(16px, 2vw, 24px);
+  --nav-h: 68px;
+
+  /* Radii */
+  --r-sm: 14px; --r-md: 18px; --r-lg: 26px; --r-xl: 28px; --r-pill: 999px;
+
+  /* Layers */
+  --z-totop: 900; --z-menu: 999; --z-nav: 1000; --z-progress: 1002;
+  --z-modal: 5000; --z-toast: 6000; --z-grain: 9990; --z-cursor: 9995; --z-preloader: 10000;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-primary: #06080B;
+  --bg-secondary: #0B0E14;
+  --bg-card: #10151E;
+  --bg-elev: #151B26;
+  --text: #EEF2F6;
+  --text-dim: rgba(238, 242, 246, .64);
+  --text-faint: rgba(238, 242, 246, .38);
+  --border: rgba(255, 255, 255, .08);
+  --border-strong: rgba(255, 255, 255, .16);
+  --glass: rgba(6, 8, 11, .62);
+  --accent-text: #3DB5E3;
+  --shadow: 0 30px 80px -24px rgba(0, 0, 0, .75);
+  --grain: .07;
+  --blob-blend: screen;
+  --blob-op: .5;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-primary: #F6F2EA;
+  --bg-secondary: #EEE8DB;
+  --bg-card: #FFFDF8;
+  --bg-elev: #FFFFFF;
+  --text: #0E131A;
+  --text-dim: rgba(14, 19, 26, .66);
+  --text-faint: rgba(14, 19, 26, .42);
+  --border: rgba(14, 19, 26, .10);
+  --border-strong: rgba(14, 19, 26, .20);
+  --glass: rgba(246, 242, 234, .74);
+  --accent-text: #0077A8;
+  --shadow: 0 30px 70px -28px rgba(60, 40, 10, .28);
+  --grain: .05;
+  --blob-blend: multiply;
+  --blob-op: .42;
+}
+
+/* Always-dark islands (hero, video player) reuse the dark palette */
+.theme-dark {
+  --bg-primary: #06080B;
+  --bg-secondary: #0B0E14;
+  --text: #EEF2F6;
+  --text-dim: rgba(238, 242, 246, .64);
+  --text-faint: rgba(238, 242, 246, .38);
+  --border: rgba(255, 255, 255, .08);
+  --border-strong: rgba(255, 255, 255, .16);
+  --accent-text: #3DB5E3;
+  --blob-blend: screen;
+  --blob-op: .5;
+  color: var(--text);
+}
