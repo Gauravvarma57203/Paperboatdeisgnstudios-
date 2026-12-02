@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:vimeo": "node scripts/test-vimeo.mjs"
   },
   "dependencies": {
     "@vimeo/player": "^2.30.4",
