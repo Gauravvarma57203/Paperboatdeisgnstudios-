@@ -80,24 +80,9 @@ Every push to the main branch redeploys the site.
 2. Upload **the contents of** `dist/` (not the folder itself) to the web root — usually `public_html/`.
 3. Make sure HTTPS is on (most hosts offer free Let's Encrypt certificates in the control panel).
 
-Recommended caching (files in `dist/assets/` have a content hash in their name, so they can be cached forever; `index.html` must not be cached):
+`dist/` already contains an Apache `.htaccess` (from `public/.htaccess`) that forces HTTPS, sets caching and compression — upload it too (it's a hidden file; in cPanel File Manager turn on *Settings → Show Hidden Files*).
 
-**Apache** — save as `public_html/.htaccess`:
-```apache
-<IfModule mod_headers.c>
-  <FilesMatch "\.(js|css|woff2?)$">
-    Header set Cache-Control "public, max-age=31536000, immutable"
-  </FilesMatch>
-  <FilesMatch "\.(html)$">
-    Header set Cache-Control "no-cache"
-  </FilesMatch>
-</IfModule>
-<IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml
-</IfModule>
-```
-
-**Nginx** — inside the site's `server { … }` block:
+On **Nginx**, use this inside the site's `server { … }` block instead:
 ```nginx
 root /var/www/paperboat/dist;
 index index.html;
@@ -108,6 +93,17 @@ location = /index.html { add_header Cache-Control "no-cache"; }
 ```
 
 The site is a single page, so no URL rewrite rules are needed.
+
+## 5½. Replacing the current site on paperboatstudios.co
+
+Today (checked 3 Dec 2026): the site is on Apache shared hosting, DNS is managed at **BigRock**, and email (contact@paperboatstudios.co) runs on **Microsoft 365**. The website and the email are separate — **do not change the domain's DNS or MX records**; only files in the hosting change, so email keeps working.
+
+1. **Back up the old site.** In the hosting control panel (cPanel → File Manager), select everything in `public_html/`, *Compress* it to a .zip and *Download* it. Keep it — it's your one-click way back.
+2. **Test on a subdomain first.** cPanel → *Domains/Subdomains* → create `new.paperboatstudios.co` (it gets its own folder). Upload the contents of `dist/` there, add `new.paperboatstudios.co` to every Vimeo video's allowed domains, and check the site on desktop and phone.
+3. **Switch.** In `public_html/`, move the old files into a folder such as `old-site/` (or delete them once the backup is safe), then upload the contents of `dist/` — including `.htaccess`.
+4. **Check** https://paperboatstudios.co and https://www.paperboatstudios.co, then run the go-live checklist below. Browsers may show the old site for a few minutes; a hard refresh (Ctrl+F5) clears it.
+
+To roll back: empty `public_html/` and restore the backup .zip.
 
 ## 6. Vimeo settings so the videos play on the live site
 
@@ -126,7 +122,7 @@ For **each** of the 20 videos, in Vimeo → the video → **Settings → Privacy
 
 ## 7. Go-live checklist
 
-- [ ] `VITE_SITE_URL` set in `.env` (or host env vars) and the site rebuilt
+- [ ] `VITE_SITE_URL` set in `.env` (now `https://paperboatstudios.co`) and the site rebuilt
 - [ ] Vimeo: every video's embed setting allows the live domain (section 6)
 - [ ] Open the live site: the hero reel plays, and three random cards play with sound
 - [ ] Contact form: "Send on WhatsApp" opens WhatsApp to +91 82912 44233 with the brief filled in; "Send by Email" opens a mail to contact@paperboatstudios.co
