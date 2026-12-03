@@ -48,7 +48,7 @@ export default function Footer() {
             <h2 className={styles.h}>Studios</h2>
             <ul>
               <li><a href={LOCATIONS.hq.mapUrl} target="_blank" rel="noopener noreferrer">{LOCATIONS.hq.k} · Andheri West ↗</a></li>
-              <li><span>{LOCATIONS.branch.k} · {LOCATIONS.branch.v}</span></li>
+              <li><a href={LOCATIONS.branch.mapUrl} target="_blank" rel="noopener noreferrer">{LOCATIONS.branch.k} · Mira Road East ↗</a></li>
             </ul>
           </div>
         </div>

@@ -1,0 +1,39 @@
+.field { position: relative; }
+.box { position: relative; }
+.field input, .field textarea {
+  width: 100%;
+  padding: 22px var(--s-4) 10px;
+  border: 1px solid var(--border-strong); border-radius: var(--r-sm);
+  background: var(--bg-primary);
+  font-size: 15px; outline: none;
+  transition: border-color .3s, box-shadow .3s;
+}
+.multi textarea { min-height: 150px; padding-top: 30px; padding-bottom: 30px; resize: vertical; }
+.field label {
+  position: absolute; left: var(--s-4); right: var(--s-4); top: var(--s-4);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-size: var(--t-small); color: var(--text-faint);
+  pointer-events: none; transform-origin: left top;
+  transition: transform .35s var(--ease), font-size .35s, color .3s;
+}
+.field input:focus, .field textarea:focus { border-color: var(--brand-blue); box-shadow: 0 0 0 4px var(--brand-blue-glow); }
+.field input:focus + label, .field input:not(:placeholder-shown) + label,
+.field textarea:focus + label, .field textarea:not(:placeholder-shown) + label {
+  transform: translateY(-9px); font-size: var(--t-label); color: var(--accent-text);
+}
+.cnt {
+  position: absolute; right: 14px; bottom: 10px;
+  font-family: var(--f-mono); font-size: var(--t-caption); color: var(--text-faint);
+  pointer-events: none;
+}
+
+/* Error: orange border and the message below (the form shakes the field on send) */
+.err input, .err textarea { border-color: var(--brand-orange-light); }
+.err input:focus, .err textarea:focus { box-shadow: 0 0 0 4px rgba(224, 99, 62, .2); }
+.err label { color: var(--brand-orange-light) !important; }
+/* Long textarea labels may wrap on phones: give the floated label two lines of room */
+@media (max-width: 520px) {
+  .multi label { white-space: normal; line-height: 1.35; }
+  .multi textarea { padding-top: 48px; }
+}
+.msg { margin-top: 6px; padding-left: var(--s-1); font-size: 12.5px; color: var(--brand-orange-light); }

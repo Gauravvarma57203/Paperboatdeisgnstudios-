@@ -155,10 +155,12 @@ export const CAPABILITIES = [
   },
 ];
 
-/* Order agreed with the user: Soumitra → Aashish → Mayank. `photo` can be set later. */
+/* Order agreed with the user: Soumitra → Aashish → Mayank.
+   Photos live in public/directors/ (900px wide; originals in assets/directors-originals/). */
+const DIR_PHOTOS = `${import.meta.env.BASE_URL}directors/`;
 export const DIRECTORS = [
   {
-    name: 'Soumitra Ranade', initials: 'SR', role: 'Co-Founder & Creative Director', photo: null,
+    name: 'Soumitra Ranade', initials: 'SR', role: 'Co-Founder & Creative Director', photo: `${DIR_PHOTOS}soumitra-ranade.jpg`,
     bio: "An acclaimed filmmaker, writer and visual storyteller, Soumitra is the studio's narrative conscience — guiding the artistic soul that runs from hand-painted festival cinema to the smallest brand film.",
     creds: [{ text: 'Writer' }, { text: 'Filmmaker' }, { text: 'Creative Direction', accent: 'orange' }],
     blobs: [
@@ -167,7 +169,7 @@ export const DIRECTORS = [
     ],
   },
   {
-    name: 'Aashish Mall', initials: 'AM', role: 'Co-Founder & Director', photo: null,
+    name: 'Aashish Mall', initials: 'AM', role: 'Co-Founder & Director', photo: `${DIR_PHOTOS}aashish-mall.jpg`,
     bio: "A visionary filmmaker and producer who treats every new frontier as a canvas. Aashish steers Paperboat's leap into generative storytelling — directing Shatak, billed as India's first AI feature film — while keeping craft, not tools, at the centre of every frame.",
     creds: [{ text: 'Shatak' }, { text: 'Generative AI Lab', accent: 'orange' }, { text: 'Producer' }],
     blobs: [
@@ -176,7 +178,7 @@ export const DIRECTORS = [
     ],
   },
   {
-    name: 'Mayank Patel', initials: 'MP', role: 'Co-Founder & Director', photo: null,
+    name: 'Mayank Patel', initials: 'MP', role: 'Co-Founder & Director', photo: `${DIR_PHOTOS}mayank-patel.jpg`,
     bio: 'An animation veteran and production architect, Mayank builds the pipelines that let 250+ artists move as one — scaling high-volume global series and brand campaigns without losing the hand-made touch.',
     creds: [{ text: 'Animated Series' }, { text: 'Production Pipeline', accent: 'orange' }, { text: 'Brand Campaigns' }],
     blobs: [
@@ -221,7 +223,12 @@ export const LOCATIONS = {
     mapUrl: 'https://www.google.com/maps/search/?api=1&query=Crescent+Royale+Off+New+Link+Road+Andheri+West+Mumbai+400053',
     mapLabel: 'Open in Maps ↗',
   },
-  branch: { k: 'Branch Studio', v: 'Mira Road East', address: ['Mira Road East, Mumbai'] },
+  branch: {
+    k: 'Branch Studio', v: 'Sai Arpan, Mira Road East',
+    address: ['303, 3rd Floor, Sai Arpan Bldg,', 'Near PG Vora School,', 'Mira Road East 401107'],
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Sai+Arpan+Near+Joggers+Park+Mira+Road+East+Maharashtra+401107',
+    mapLabel: 'Open in Maps ↗',
+  },
 };
 
 export const FOOTER = {

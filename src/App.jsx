@@ -6,16 +6,15 @@ import VideoModal from './components/video/VideoModal.jsx';
 import { BriefProvider } from './context/BriefContext.jsx';
 import { PlayerProvider } from './context/PlayerContext.jsx';
 import { ThemeProvider } from './context/ThemeContext.jsx';
-import { SECTIONS } from './data/site.js';
 import useInitialHash from './hooks/useInitialHash.js';
 import About from './sections/About.jsx';
 import Awards from './sections/Awards.jsx';
 import Capabilities from './sections/Capabilities.jsx';
+import Contact from './sections/Contact.jsx';
 import Directors from './sections/Directors.jsx';
 import Hero from './sections/Hero.jsx';
 import Manifesto from './sections/Manifesto.jsx';
 import Marquee from './sections/Marquee.jsx';
-import SectionPlaceholder from './sections/SectionPlaceholder.jsx';
 import Spotlight from './sections/Spotlight.jsx';
 import Work from './sections/Work.jsx';
 
@@ -40,7 +39,7 @@ export default function App() {
             <Capabilities />
             <Directors />
             <Awards />
-            <SectionPlaceholder id="contact" header={SECTIONS.contact} alt phase={7} />
+            <Contact />
           </main>
           <Footer />
           <BackToTop />
