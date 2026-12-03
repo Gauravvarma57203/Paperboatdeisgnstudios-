@@ -23,6 +23,7 @@
   transition: transform .7s var(--ease);
 }
 .open .frame { transform: none; }
+.frame:focus { outline: none; } /* focus parks here after clicks inside the player */
 
 /* ---- Top: meta + title + close ---- */
 .top { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s-5); margin-bottom: var(--s-4); }

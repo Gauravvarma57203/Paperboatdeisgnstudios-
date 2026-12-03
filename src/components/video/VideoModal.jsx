@@ -19,6 +19,8 @@ export default function VideoModal() {
   const closeRef = useRef(null);
   const lastFocus = useRef(null);
   const touchX = useRef(null);
+  const frameRef = useRef(null);
+  const lastTab = useRef(0);
   const [mounted, setMounted] = useState(false); // keeps the iframe alive during the fade-out
   const [loaded, setLoaded] = useState(false);
 
@@ -62,6 +64,7 @@ export default function VideoModal() {
       } else if (e.key === 'ArrowLeft') {
         prev();
       } else if (e.key === 'Tab') {
+        lastTab.current = performance.now();
         const items = [...rootRef.current.querySelectorAll(FOCUSABLE)].filter((x) => x.offsetParent);
         if (!items.length) return;
         const first = items[0];
@@ -76,8 +79,23 @@ export default function VideoModal() {
         }
       }
     };
+    /* Clicking the Vimeo player moves focus into its cross-origin iframe, where our keys
+       can't be heard. Pull focus straight back so Esc and ← → keep working.
+       A keyboard user who Tabs into the player keeps focus there (for Vimeo's own keys). */
+    const onBlur = () => {
+      setTimeout(() => {
+        const a = document.activeElement;
+        if (a?.tagName !== 'IFRAME' || !rootRef.current?.contains(a)) return;
+        if (performance.now() - lastTab.current < 400) return;
+        frameRef.current?.focus({ preventScroll: true });
+      }, 0);
+    };
     document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    window.addEventListener('blur', onBlur);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      window.removeEventListener('blur', onBlur);
+    };
   }, [isOpen, next, prev, close]);
 
   const onTouchStart = (e) => {
@@ -108,7 +126,7 @@ export default function VideoModal() {
     >
       <div className={styles.backdrop} onClick={close} aria-hidden="true" />
 
-      <div className={styles.frame}>
+      <div ref={frameRef} className={styles.frame} tabIndex={-1}>
         <div className={styles.top}>
           <div className={styles.heading}>
             <div className={styles.meta}>
