@@ -11,7 +11,7 @@
   color: var(--text-faint);
 }
 .label::after { content: ''; width: 60px; height: 1px; background: var(--border-strong); }
-.n { color: var(--brand-blue); }
+.n { color: var(--text-blue); }
 
 .title {
   margin-top: var(--s-5);

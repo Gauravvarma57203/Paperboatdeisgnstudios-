@@ -86,7 +86,7 @@
   font-size: var(--t-card); line-height: 1.05; letter-spacing: var(--tr-display);
   transition: color .35s;
 }
-.card:hover .title { color: var(--brand-blue); }
+.card:hover .title { color: var(--text-blue); }
 .desc {
   margin-top: var(--s-2);
   font-size: var(--t-small); line-height: 1.5; color: var(--text-dim);

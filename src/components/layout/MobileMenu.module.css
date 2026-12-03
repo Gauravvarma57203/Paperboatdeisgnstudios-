@@ -25,8 +25,8 @@
   opacity: 0; transform: translateY(30px);
   transition: opacity .6s, transform .8s var(--ease), color .3s;
 }
-.menu a:hover, .menu a.active { color: var(--brand-blue); }
-.menu a small { font-family: var(--f-mono); font-size: 12px; letter-spacing: .1em; color: var(--brand-blue); }
+.menu a:hover, .menu a.active { color: var(--text-blue); }
+.menu a small { font-family: var(--f-mono); font-size: 12px; letter-spacing: .1em; color: var(--text-blue); }
 
 .open li a { opacity: 1; transform: none; }
 .open li { --d: calc(.25s + var(--i) * 60ms); }

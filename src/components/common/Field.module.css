@@ -30,10 +30,10 @@
 /* Error: orange border and the message below (the form shakes the field on send) */
 .err input, .err textarea { border-color: var(--brand-orange-light); }
 .err input:focus, .err textarea:focus { box-shadow: 0 0 0 4px rgba(224, 99, 62, .2); }
-.err label { color: var(--brand-orange-light) !important; }
+.err label { color: var(--text-orange) !important; }
 /* Long textarea labels may wrap on phones: give the floated label two lines of room */
 @media (max-width: 520px) {
   .multi label { white-space: normal; line-height: 1.35; }
   .multi textarea { padding-top: 48px; }
 }
-.msg { margin-top: 6px; padding-left: var(--s-1); font-size: 12.5px; color: var(--brand-orange-light); }
+.msg { margin-top: 6px; padding-left: var(--s-1); font-size: 12.5px; color: var(--text-orange); }

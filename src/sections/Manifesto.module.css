@@ -42,8 +42,8 @@
   transform: translateY(calc((1 - var(--w)) * .12em));
   filter: blur(calc((1 - var(--w)) * 3px));
 }
-.blue { color: var(--brand-blue); }
-.orange { color: var(--brand-orange-light); }
+.blue { color: var(--text-blue); }
+.orange { color: var(--text-orange); }
 
 /* "differently." — letters arrive scattered and tumble into place */
 .ch {

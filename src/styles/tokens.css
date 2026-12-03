@@ -65,11 +65,14 @@
   --bg-elev: #151B26;
   --text: #EEF2F6;
   --text-dim: rgba(238, 242, 246, .64);
-  --text-faint: rgba(238, 242, 246, .38);
+  --text-faint: rgba(238, 242, 246, .5);    /* ≥ 4.5:1 on every dark surface (AA) */
   --border: rgba(255, 255, 255, .08);
   --border-strong: rgba(255, 255, 255, .16);
   --glass: rgba(6, 8, 11, .62);
   --accent-text: #3DB5E3;
+  /* Brand colours as TEXT (decorative graphics keep --brand-*) */
+  --text-blue: #1BA1D2;
+  --text-orange: #E0633E;
   --shadow: 0 30px 80px -24px rgba(0, 0, 0, .75);
   --grain: .07;
   --blob-blend: screen;
@@ -84,11 +87,14 @@
   --bg-elev: #FFFFFF;
   --text: #0E131A;
   --text-dim: rgba(14, 19, 26, .66);
-  --text-faint: rgba(14, 19, 26, .42);
+  --text-faint: rgba(14, 19, 26, .6);       /* ≥ 4.5:1 on every light surface (AA) */
   --border: rgba(14, 19, 26, .10);
   --border-strong: rgba(14, 19, 26, .20);
   --glass: rgba(246, 242, 234, .74);
-  --accent-text: #0077A8;
+  --accent-text: #006A96;
+  /* Deeper brand shades so text passes AA on cream (≥ 4.9:1) */
+  --text-blue: #006A96;
+  --text-orange: #A8401E;
   --shadow: 0 30px 70px -28px rgba(60, 40, 10, .28);
   --grain: .05;
   --blob-blend: multiply;
@@ -101,10 +107,12 @@
   --bg-secondary: #0B0E14;
   --text: #EEF2F6;
   --text-dim: rgba(238, 242, 246, .64);
-  --text-faint: rgba(238, 242, 246, .38);
+  --text-faint: rgba(238, 242, 246, .5);
   --border: rgba(255, 255, 255, .08);
   --border-strong: rgba(255, 255, 255, .16);
   --accent-text: #3DB5E3;
+  --text-blue: #1BA1D2;
+  --text-orange: #E0633E;
   --blob-blend: screen;
   --blob-op: .5;
   color: var(--text);

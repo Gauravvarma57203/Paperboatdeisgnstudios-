@@ -19,7 +19,7 @@
 }
 .top ul { list-style: none; display: grid; gap: var(--s-2); }
 .top ul a, .top ul span { color: var(--text-dim); font-size: 14.5px; transition: color .3s; }
-.top ul a:hover { color: var(--brand-blue); }
+.top ul a:hover { color: var(--text-blue); }
 
 .blurb { margin-top: var(--s-4); max-width: 380px; color: var(--text-dim); font-size: 14.5px; }
 

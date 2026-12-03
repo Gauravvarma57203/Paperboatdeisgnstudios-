@@ -17,6 +17,7 @@ const DESKTOP_QUERY = '(min-width: 1081px)';
 /* Fixed, always-visible glass navbar: logo · centred links · theme + Contact Us (+ burger < 1080px). */
 export default function Navbar() {
   const headerRef = useRef(null);
+  const burgerRef = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const active = useActiveSection(SECTION_IDS);
 
@@ -25,10 +26,27 @@ export default function Navbar() {
     headerRef.current?.classList.toggle(styles.scrolled, y > 40);
   });
 
-  // Close the mobile menu on Esc or when the window grows past the breakpoint.
+  // While the mobile menu is open, everything except the header and the menu is inert,
+  // so Tab can't wander into the hidden page behind it.
   useEffect(() => {
     if (!menuOpen) return undefined;
-    const onKey = (e) => e.key === 'Escape' && setMenuOpen(false);
+    const header = headerRef.current;
+    const menu = document.getElementById('mobile-menu');
+    const others = [...(header?.parentElement?.children ?? [])].filter(
+      (el) => el !== header && el !== menu && !el.hasAttribute('inert'),
+    );
+    others.forEach((el) => el.setAttribute('inert', ''));
+    return () => others.forEach((el) => el.removeAttribute('inert'));
+  }, [menuOpen]);
+
+  // Close the mobile menu on Esc (focus returns to the burger) or past the breakpoint.
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return;
+      setMenuOpen(false);
+      burgerRef.current?.focus();
+    };
     const mq = window.matchMedia(DESKTOP_QUERY);
     const onMq = (e) => e.matches && setMenuOpen(false);
     window.addEventListener('keydown', onKey);
@@ -77,6 +95,7 @@ export default function Navbar() {
               {NAV.cta.label} <Arrow />
             </Button>
             <button
+              ref={burgerRef}
               type="button"
               className={`${btn.iconBtn} ${styles.burger}`}
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}

@@ -38,7 +38,7 @@
   transform: scaleX(0); transform-origin: right; transition: transform .5s var(--ease);
 }
 .nav a:hover::after, .nav a.active::after { transform: scaleX(1); transform-origin: left; }
-.nav sup { font-family: var(--f-mono); font-size: 9.5px; color: var(--brand-blue); margin-left: 2px; }
+.nav sup { font-family: var(--f-mono); font-size: 9.5px; color: var(--text-blue); margin-left: 2px; }
 
 .actions { justify-self: end; display: flex; align-items: center; gap: 10px; }
 

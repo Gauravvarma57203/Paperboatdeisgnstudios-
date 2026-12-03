@@ -18,7 +18,7 @@
   font-family: var(--f-mono); font-size: var(--t-label); letter-spacing: .2em; text-transform: uppercase;
   color: var(--text-faint);
 }
-.stepH b { font-weight: 500; color: var(--brand-blue); }
+.stepH b { font-weight: 500; color: var(--text-blue); }
 
 /* Project-type tiles (radio buttons) */
 .types { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
@@ -102,7 +102,7 @@
   font-size: 13px; font-weight: 600;
   transition: color .3s, border-color .3s;
 }
-.lnk:hover { color: var(--brand-blue); border-color: var(--brand-blue); }
+.lnk:hover { color: var(--text-blue); border-color: var(--text-blue); }
 
 .direct a {
   display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); flex-wrap: wrap;
@@ -112,7 +112,7 @@
 }
 .direct .k { margin-bottom: var(--s-1); }
 .direct a:last-child { border-bottom: 0; padding-bottom: 0; }
-.direct a:hover { color: var(--brand-blue); padding-left: var(--s-2); }
+.direct a:hover { color: var(--text-blue); padding-left: var(--s-2); }
 .direct a span:first-child {
   font-family: var(--f-mono); font-size: var(--t-caption); letter-spacing: .18em; text-transform: uppercase;
   color: var(--text-faint);

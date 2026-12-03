@@ -42,7 +42,7 @@
   transition-delay: calc(var(--i) * 50ms);
 }
 .list li::after {
-  content: '→'; color: var(--brand-blue);
+  content: '→'; color: var(--text-blue);
   opacity: 0; transform: translateX(-6px);
   transition: opacity .4s, transform .5s var(--ease); transition-delay: inherit;
 }
