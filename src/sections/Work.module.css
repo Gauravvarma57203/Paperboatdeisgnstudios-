@@ -19,14 +19,7 @@
   transition: color .35s;
 }
 .fbtn:hover { color: var(--text); }
-.c {
-  min-width: 24px; padding: 2px 7px; border-radius: var(--r-pill);
-  font-family: var(--f-mono); font-size: var(--t-caption); text-align: center;
-  background: var(--border);
-  transition: background .35s;
-}
 .active, .active:hover { color: #fff; }
-.active .c { background: rgba(255, 255, 255, .22); }
 .ind {
   position: absolute; z-index: 0;
   border-radius: var(--r-pill);
@@ -59,15 +52,3 @@
 @media (max-width: 1060px) { .grid { --cols: 2; } }
 @media (max-width: 640px) { .grid { --cols: 1; } }
 
-/* ---- Footer row + spec note ---- */
-.foot {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-4);
-  margin-top: var(--s-8); padding-top: var(--s-5);
-  border-top: 1px solid var(--border);
-  font-family: var(--f-mono); font-size: var(--t-label); letter-spacing: .14em; text-transform: uppercase;
-  color: var(--text-faint);
-}
-.foot b { color: var(--text); font-weight: 500; }
-@media (hover: none) { .hint { display: none; } }
-.note { margin-top: var(--s-4); font-size: 12.5px; color: var(--text-faint); }
-.noteMark { color: var(--brand-orange-light); }

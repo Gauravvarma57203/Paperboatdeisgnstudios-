@@ -1,0 +1,15 @@
+.up {
+  opacity: 0; transform: translateY(44px);
+  transition: opacity 1s var(--ease) var(--d, 0s), transform 1.2s var(--ease) var(--d, 0s);
+}
+.clip {
+  display: block;
+  clip-path: inset(0 0 100% 0); transform: translateY(30px);
+  transition: clip-path 1.3s var(--ease) var(--d, 0s), transform 1.3s var(--ease) var(--d, 0s);
+}
+.scale {
+  opacity: 0; transform: scale(.92);
+  transition: opacity 1s var(--ease) var(--d, 0s), transform 1.3s var(--ease) var(--d, 0s);
+}
+.up.in, .scale.in { opacity: 1; transform: none; }
+.clip.in { clip-path: inset(-20% -10% -30% -10%); transform: none; }

@@ -6,7 +6,6 @@ import useVimeoMeta from '../../hooks/useVimeoMeta.js';
 import { getVimeoEmbedUrl, getVimeoPageUrl } from '../../lib/vimeo.js';
 import styles from './VideoModal.module.css';
 
-const pad = (n) => String(n).padStart(2, '0');
 const FOCUSABLE = 'button:not([disabled]), a[href], iframe, [tabindex]:not([tabindex="-1"])';
 const CLOSE_MS = 500; // matches the CSS fade
 
@@ -130,7 +129,6 @@ export default function VideoModal() {
         <div className={styles.top}>
           <div className={styles.heading}>
             <div className={styles.meta}>
-              <span>#{w.index}</span>
               <span className={styles.cat}>{w.tag || w.category}</span>
               {w.isSpec ? <span className={styles.spec}>Spec Work</span> : <span>{w.client}</span>}
             </div>
@@ -164,7 +162,7 @@ export default function VideoModal() {
           )}
           {!embed && (
             <div className={styles.slate}>
-              <p>The screening link for reel #{w.index} isn&apos;t connected yet.</p>
+              <p>The screening link for this film isn&apos;t connected yet.</p>
             </div>
           )}
         </div>
@@ -187,9 +185,6 @@ export default function VideoModal() {
         <p id="player-desc" className={styles.desc}>{w.description}</p>
 
         <div className={styles.bottom}>
-          <span className={styles.count} aria-label={`Video ${position} of ${total}`}>
-            <b>{pad(position)}</b> / {pad(total)}
-          </span>
           {multi && upNext && (
             <button type="button" className={styles.upNext} onClick={next}>
               Up next · <span>{upNext.title}</span>

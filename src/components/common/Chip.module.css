@@ -1,0 +1,9 @@
+.chip {
+  display: inline-flex; align-items: center; gap: var(--s-2);
+  padding: var(--s-2) 14px;
+  border: 1px solid var(--border-strong); border-radius: var(--r-pill);
+  font-family: var(--f-mono); font-size: var(--t-label); letter-spacing: .08em;
+  color: var(--text-dim);
+}
+.chip i { width: 6px; height: 6px; border-radius: 50%; background: var(--brand-blue); }
+.o i { background: var(--brand-orange-light); }

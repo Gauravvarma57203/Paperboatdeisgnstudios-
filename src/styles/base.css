@@ -63,3 +63,12 @@ body::before {
     transition-duration: .001ms !important; scroll-behavior: auto !important;
   }
 }
+
+/* Glow-follow surface: a soft blue light under the cursor (set --mx/--my with useTilt) */
+.glow { position: relative; isolation: isolate; }
+.glow::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--brand-blue-glow), transparent 45%);
+  opacity: 0; transition: opacity .5s;
+}
+.glow:hover::before { opacity: 1; }

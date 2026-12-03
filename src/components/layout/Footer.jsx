@@ -1,6 +1,7 @@
 import { CONTACT, FOOTER, LOCATIONS, NAV, STUDIO } from '../../data/site.js';
 import { scrollToId } from '../../lib/motion.js';
 import Logo from '../common/Logo.jsx';
+import SocialLinks from '../common/SocialLinks.jsx';
 import SwimmingFish from '../common/SwimmingFish.jsx';
 import styles from './Footer.module.css';
 
@@ -27,7 +28,6 @@ export default function Footer() {
                 <li key={l.id}>
                   <a href={`#${l.id}`} onClick={go(l.id)}>
                     {l.label}
-                    {l.count != null && ` (${l.count})`}
                   </a>
                 </li>
               ))}
@@ -64,7 +64,10 @@ export default function Footer() {
 
         <div className={styles.bottom}>
           <span>© {year} {STUDIO.legalName} · {STUDIO.city}</span>
-          <span>{FOOTER.tagline}</span>
+          <div className={styles.social}>
+            <span className={styles.socialTitle}>{FOOTER.socialTitle}</span>
+            <SocialLinks />
+          </div>
         </div>
       </div>
     </footer>

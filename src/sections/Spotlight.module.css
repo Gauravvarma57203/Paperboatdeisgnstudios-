@@ -1,0 +1,97 @@
+.section { position: relative; padding-block: var(--section-pad); background: var(--bg-primary); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: var(--s-8); }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+.revealCell, .cell { min-width: 0; }
+
+.card {
+  position: relative; display: block; width: 100%;
+  aspect-ratio: 16 / 11;
+  border-radius: var(--r-xl); border: 1px solid rgba(255, 255, 255, .1);
+  overflow: hidden; isolation: isolate;
+  color: #fff; text-align: left;
+  box-shadow: var(--shadow);
+  transform-style: preserve-3d;
+  transition: transform .25s ease-out, box-shadow .6s;
+}
+.card:hover { box-shadow: 0 40px 100px -30px rgba(27, 161, 210, .45); }
+
+.bg { position: absolute; inset: -6%; z-index: -3; transition: transform 1.6s var(--ease); }
+.card:hover .bg { transform: scale(1.07); }
+.art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.goopi .bg {
+  background:
+    radial-gradient(50% 60% at 25% 35%, rgba(224, 99, 62, .85), transparent 62%),
+    radial-gradient(45% 55% at 78% 28%, rgba(240, 178, 58, .65), transparent 62%),
+    radial-gradient(60% 60% at 60% 90%, rgba(27, 161, 210, .5), transparent 65%),
+    #1b0f09;
+}
+.rose .bg {
+  background:
+    radial-gradient(50% 60% at 30% 30%, rgba(206, 58, 112, .75), transparent 62%),
+    radial-gradient(50% 55% at 80% 40%, rgba(80, 50, 170, .7), transparent 62%),
+    radial-gradient(60% 60% at 40% 95%, rgba(27, 161, 210, .45), transparent 65%),
+    #0d0814;
+}
+.thumb {
+  position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transition: opacity 1.2s, transform 1.6s var(--ease);
+}
+.thumb.ok { opacity: 1; }
+.card:hover .thumb { transform: scale(1.06); }
+.shade {
+  position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(to top, rgba(4, 5, 8, .94) 0%, rgba(4, 5, 8, .45) 48%, rgba(4, 5, 8, .1) 72%, rgba(4, 5, 8, .4) 100%);
+}
+.shine {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(500px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .14), transparent 45%);
+  opacity: 0; transition: opacity .5s;
+}
+.card:hover .shine { opacity: 1; }
+
+.inner {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: clamp(22px, 3vw, 36px);
+}
+.top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--s-4); }
+
+.laurel { display: inline-flex; align-items: center; gap: var(--s-2); color: var(--brand-orange-light); }
+.laurel svg { width: 20px; height: 44px; flex: none; }
+.lt {
+  font-family: var(--f-mono); font-size: 10px; letter-spacing: .16em; line-height: 1.45;
+  text-align: center; text-transform: uppercase; color: #fff;
+}
+.lt b { display: block; font-weight: 500; color: var(--brand-orange-light); }
+
+.tag {
+  display: block;
+  font-family: var(--f-mono); font-size: var(--t-label); letter-spacing: .2em; text-transform: uppercase;
+  color: rgba(255, 255, 255, .7);
+}
+.title {
+  display: block; margin: var(--s-3) 0 var(--s-3);
+  font-family: var(--f-display); font-size: clamp(34px, 3.8vw, 60px); line-height: 1; letter-spacing: var(--tr-display);
+}
+.desc {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  max-width: 520px; margin-bottom: var(--s-5);
+  font-size: var(--t-small); line-height: 1.5; color: rgba(255, 255, 255, .72);
+}
+.play { display: inline-flex; align-items: center; gap: 14px; font-size: var(--t-small); font-weight: 600; }
+.pb {
+  position: relative; display: grid; place-items: center;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--brand-blue);
+  transition: transform .6s var(--ease);
+}
+.pb::before {
+  content: ''; position: absolute; inset: -8px; border-radius: 50%;
+  border: 1px solid var(--brand-blue);
+  animation: pulse 2.2s var(--ease) infinite;
+}
+.card:hover .pb { transform: scale(1.12); }
+
+@media (max-width: 520px) {
+  .card { aspect-ratio: 4 / 5; }
+}

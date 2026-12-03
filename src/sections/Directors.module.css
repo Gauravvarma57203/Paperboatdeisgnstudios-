@@ -1,0 +1,57 @@
+.section { position: relative; padding-block: var(--section-pad); background: var(--bg-secondary); }
+.dirs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: var(--s-8); }
+@media (max-width: 980px) { .dirs { grid-template-columns: 1fr; max-width: 560px; margin-inline: auto; } }
+
+.cell { display: flex; }
+.dir {
+  flex: 1;
+  display: flex; flex-direction: column;
+  border: 1px solid var(--border); border-radius: var(--r-lg);
+  background: var(--bg-card);
+  overflow: hidden;
+  transition: transform .7s var(--ease), border-color .4s;
+}
+.dir:hover { transform: translateY(-8px); border-color: var(--border-strong); }
+
+.portrait {
+  position: relative; isolation: isolate;
+  display: grid; place-items: center;
+  aspect-ratio: 5 / 4; overflow: hidden;
+  background: var(--bg-primary);
+}
+.pblob {
+  position: absolute; border-radius: 50%;
+  filter: blur(46px); opacity: .7; mix-blend-mode: var(--blob-blend);
+  transition: transform 1.6s var(--ease);
+}
+.dir:hover .a { transform: translate(30px, -20px) scale(1.2); }
+.dir:hover .b { transform: translate(-30px, 20px) scale(.9); }
+.mono {
+  position: relative;
+  font-family: var(--f-display); font-size: clamp(110px, 11vw, 160px); line-height: 1; letter-spacing: -.01em;
+  color: var(--text);
+  transition: transform 1.2s var(--ease), letter-spacing 1.2s var(--ease);
+}
+.dir:hover .mono { transform: scale(1.06); letter-spacing: .06em; }
+.photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.lbl {
+  position: absolute; left: 18px; top: var(--s-4);
+  font-family: var(--f-mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--text-faint);
+}
+.ln {
+  position: absolute; left: 18px; right: 18px; bottom: var(--s-4); height: 1px;
+  background: var(--border-strong);
+  transform-origin: left; transform: scaleX(.15);
+  transition: transform 1.2s var(--ease);
+}
+.dir:hover .ln { transform: scaleX(1); }
+
+.body { flex: 1; display: flex; flex-direction: column; padding: 26px 26px 30px; }
+.role {
+  font-family: var(--f-mono); font-size: var(--t-caption); letter-spacing: .18em; text-transform: uppercase;
+  color: var(--accent-text);
+}
+.name { margin-top: var(--s-2); font-size: 36px; line-height: 1.05; }
+.bio { margin-top: 14px; font-size: 14.5px; color: var(--text-dim); }
+.creds { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: auto; padding-top: 20px; }

@@ -24,7 +24,7 @@ export const NAV = {
   links: [
     { id: 'about', label: 'Who We Are' },
     { id: 'spotlight', label: 'Spotlight' },
-    { id: 'work', label: 'Work', count: 20 },
+    { id: 'work', label: 'Work' },
     { id: 'capabilities', label: 'Capabilities' },
     { id: 'directors', label: 'Directors' },
     { id: 'awards', label: 'Awards' },
@@ -38,7 +38,7 @@ export const HERO = {
   eyebrow: 'MUMBAI • 2D/3D ANIMATION • LIVE ACTION • GENERATIVE AI',
   lead: 'From Venice-acclaimed hand-painted cinema to AI-driven brand worlds — 15+ years of visual storytelling by Paperboat Design Studios.',
   primaryCta: 'Watch Showreel With Sound',
-  secondaryCta: 'Explore 20 Works',
+  secondaryCta: 'Explore Our Work',
   meta: [
     { pre: 'Est.', b: '2011' },
     { b: '250+', post: 'Artists' },
@@ -78,10 +78,17 @@ export const ABOUT = {
   ],
 };
 
-export const MANIFESTO = [
-  { parts: ['Different things', '✦', 'done', { b: 'differently' }, '✦'], speed: 0.35 },
-  { parts: ['Hand-painted', '✦', { b: 'AI-native', accent: 'orange' }, '✦'], speed: -0.35 },
-];
+/* The studio motto, lit word by word as you scroll; "differently." arrives scattered and settles. */
+export const MANIFESTO = {
+  label: 'What we believe',
+  phrases: [
+    { t: 'We love doing' },
+    { t: 'different things,', accent: 'blue' },
+    { t: 'and doing things' },
+    { t: 'differently.', accent: 'orange', scatter: true },
+  ],
+  signoff: 'Paperboat Design Studios · since 2011',
+};
 
 export const SECTIONS = {
   spotlight: {
@@ -91,10 +98,8 @@ export const SECTIONS = {
   },
   work: {
     n: '03', label: 'Master Showreel & Archive',
-    title: ['The ', { em: 'Archive.' }], range: '#04—#20',
+    title: ['The ', { em: 'Archive.' }],
     lede: 'Series, brand films, AI-native features and product concepts. Pick a reel — each one opens in the theatre.',
-    footHint: 'Click any reel · ← → to navigate · Esc to close',
-    specNote: 'Spec work was created as self-initiated concepts and was not commissioned by the brands shown.',
   },
   capabilities: {
     n: '04', label: 'Core Capabilities',
@@ -145,7 +150,7 @@ export const CAPABILITIES = [
     no: '04', title: 'Brand Design, Titles & Publishing',
     line: "Show packaging, title design, book illustration and interactive media with an illustrator's hand.",
     items: ['Show Packaging', 'Book Illustration', 'Interactive Media'],
-    cta: 'Start a design brief', briefType: 'TV Commercial',
+    cta: 'Start a design brief', briefType: null, // no matching form type: just scroll to Contact
     icon: '<path d="M8 52V12h20c8 0 12 4 12 10s-4 10-12 10H8"/><path d="M36 52l20-20M44 52h12V40"/><circle cx="50" cy="14" r="6"/>',
   },
 ];
@@ -223,5 +228,14 @@ export const FOOTER = {
   blurb: '2D/3D animation, feature films, live-action TVCs and generative AI — crafted in Mumbai since 2011. A Vistas Media Capital company.',
   exploreTitle: 'Explore',
   talkTitle: 'Talk to us',
-  tagline: 'Made with paper, water & a little AI',
+  socialTitle: 'Follow the boat',
 };
+
+/* Social profiles (footer). An empty url renders a greyed-out icon. */
+export const SOCIAL = [
+  { key: 'vimeo', label: 'Vimeo', url: 'https://vimeo.com/paperboatstudios' },
+  { key: 'youtube', label: 'YouTube', url: 'https://www.youtube.com/channel/UCUGrU3y03nrPAJ4S2vkx8Ow' },
+  { key: 'facebook', label: 'Facebook', url: 'https://www.facebook.com/PaperboatAnimationStudios/' },
+  { key: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/paperboat_design_studios/' },
+  { key: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/company/paperboat-design-studios/' },
+];

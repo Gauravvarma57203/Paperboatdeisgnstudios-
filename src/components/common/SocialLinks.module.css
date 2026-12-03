@@ -1,0 +1,11 @@
+.list { display: flex; flex-wrap: wrap; gap: var(--s-2); padding: 0; list-style: none; }
+.link {
+  display: grid; place-items: center;
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  color: var(--text-dim);
+  transition: color .3s, background .3s, border-color .3s, transform .5s var(--ease);
+}
+.link svg { width: 18px; height: 18px; }
+a.link:hover { color: #fff; background: var(--brand-blue); border-color: var(--brand-blue); transform: translateY(-3px); }
+.off { opacity: .45; cursor: default; }

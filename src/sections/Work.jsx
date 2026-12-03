@@ -1,13 +1,13 @@
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import Reveal from '../components/common/Reveal.jsx';
 import SectionHeader from '../components/common/SectionHeader.jsx';
 import VideoCard from '../components/video/VideoCard.jsx';
 import { usePlayer } from '../context/PlayerContext.jsx';
 import { SECTIONS } from '../data/site.js';
-import { FILTERS, countByFilter, worksForFilter } from '../data/works.js';
+import { FILTERS, worksForFilter } from '../data/works.js';
 import useReducedMotion from '../hooks/useReducedMotion.js';
 import styles from './Work.module.css';
 
-const COUNTS = countByFilter();
 const EASE_OUT = 'cubic-bezier(.22,1,.36,1)';
 
 /* (03) The Archive — works #04–#20 with a segmented filter. The filtered list is the modal's playlist. */
@@ -91,7 +91,7 @@ export default function Work() {
       <div className="container">
         <SectionHeader n={copy.n} label={copy.label} title={copy.title} lede={copy.lede} titleId="work-title" />
 
-        <div className={styles.filterWrap}>
+        <Reveal className={styles.filterWrap}>
           <div ref={barRef} className={styles.filters} role="group" aria-label="Filter works">
             <span ref={indRef} className={styles.ind} aria-hidden="true" />
             {FILTERS.map((f) => {
@@ -105,12 +105,12 @@ export default function Work() {
                   aria-controls="work-grid"
                   onClick={() => choose(f.key)}
                 >
-                  {f.label} <span className={styles.c}>{COUNTS[f.key]}</span>
+                  {f.label}
                 </button>
               );
             })}
           </div>
-        </div>
+        </Reveal>
 
         <div ref={gridRef} id="work-grid" className={styles.grid} aria-busy={filter !== shown}>
           {list.map((w) => (
@@ -118,14 +118,9 @@ export default function Work() {
           ))}
         </div>
 
-        <div className={styles.foot}>
-          <span aria-live="polite">
-            Showing <b>{list.length}</b> reels · {copy.range}
-          </span>
-          <span className={styles.hint}>{copy.footHint}</span>
-        </div>
-        <p className={styles.note}>
-          <span className={styles.noteMark} aria-hidden="true">✦</span> {copy.specNote}
+        {/* Announce the filter result to screen readers only (no visible counts) */}
+        <p className="sr-only" aria-live="polite">
+          {list.length} films shown
         </p>
       </div>
     </section>
