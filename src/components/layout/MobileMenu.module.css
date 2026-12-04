@@ -18,7 +18,7 @@
 .menu ul { list-style: none; }
 .menu a {
   display: flex; align-items: baseline; gap: var(--s-4);
-  font-family: var(--f-display);
+  font-family: var(--f-display); text-transform: var(--display-case);
   font-size: clamp(40px, 10vw, 68px);
   letter-spacing: var(--tr-display);
   line-height: 1.1;

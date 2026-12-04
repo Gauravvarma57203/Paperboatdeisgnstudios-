@@ -19,7 +19,7 @@
 .item {
   display: flex; align-items: center; gap: 38px; padding-right: 38px;
   white-space: nowrap;
-  font-family: var(--f-display); font-size: clamp(30px, 3.4vw, 48px); letter-spacing: var(--tr-display);
+  font-family: var(--f-display); text-transform: var(--display-case); font-size: clamp(30px, 3.4vw, 48px); letter-spacing: var(--tr-display);
   color: var(--text-dim);
   transition: color .3s;
 }

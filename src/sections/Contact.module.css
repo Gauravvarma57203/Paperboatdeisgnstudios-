@@ -93,7 +93,7 @@
 }
 .card:hover { border-color: var(--border-strong); }
 .k { font-family: var(--f-mono); font-size: var(--t-caption); letter-spacing: .2em; text-transform: uppercase; color: var(--accent-text); }
-.v { margin-top: var(--s-2); font-family: var(--f-display); font-size: 28px; line-height: 1.1; letter-spacing: var(--tr-display); }
+.v { margin-top: var(--s-2); font-family: var(--f-display); text-transform: var(--display-case); font-size: 28px; line-height: 1.1; letter-spacing: var(--tr-display); }
 .card address { display: flex; flex-direction: column; margin-top: 10px; font-style: normal; font-size: 14.5px; line-height: 1.7; color: var(--text-dim); }
 .lnk {
   display: inline-flex; align-items: center; gap: var(--s-2);

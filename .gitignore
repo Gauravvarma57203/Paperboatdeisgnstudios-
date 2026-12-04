@@ -4,3 +4,6 @@ dist
 .DS_Store
 .vite
 .claude/settings.local.json
+
+# Omnes .ttf files: local preview only, not licensed for distribution here
+public/fonts/

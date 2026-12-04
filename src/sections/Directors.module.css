@@ -28,7 +28,7 @@
 .dir:hover .b { transform: translate(-30px, 20px) scale(.9); }
 .mono {
   position: relative;
-  font-family: var(--f-display); font-size: clamp(110px, 11vw, 160px); line-height: 1; letter-spacing: -.01em;
+  font-family: var(--f-display); text-transform: var(--display-case); font-size: clamp(110px, 11vw, 160px); line-height: 1; letter-spacing: -.01em;
   color: var(--text);
   transition: transform 1.2s var(--ease), letter-spacing 1.2s var(--ease);
 }

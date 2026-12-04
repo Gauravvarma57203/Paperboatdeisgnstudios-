@@ -5,7 +5,7 @@
 .copy > p { max-width: 580px; margin-top: var(--s-5); font-size: var(--t-lead); color: var(--text-dim); }
 .dropcap::first-letter {
   float: left; padding: 6px var(--s-3) 0 0;
-  font-family: var(--f-display); font-size: 5.2em; line-height: .8;
+  font-family: var(--f-display); text-transform: var(--display-case); font-size: 5.2em; line-height: .8;
   color: var(--text-blue);
 }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: var(--s-6); }
@@ -32,7 +32,7 @@
 }
 .num {
   margin-top: 18px;
-  font-family: var(--f-display); font-size: clamp(60px, 6.2vw, 92px); line-height: .9; letter-spacing: var(--tr-display);
+  font-family: var(--f-display); text-transform: var(--display-case); font-size: clamp(60px, 6.2vw, 92px); line-height: .9; letter-spacing: var(--tr-display);
   font-variant-numeric: tabular-nums;
 }
 .num sup, .num small { margin-left: var(--s-1); font-size: .5em; vertical-align: top; color: var(--text-blue); }

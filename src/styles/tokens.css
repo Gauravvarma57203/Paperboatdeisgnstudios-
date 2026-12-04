@@ -19,9 +19,10 @@
   --ease-io: cubic-bezier(.65, 0, .35, 1);
 
   /* Fonts */
-  --f-display: 'Bebas Neue', 'Noto Sans Devanagari', Impact, 'Arial Narrow', sans-serif;
-  --f-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --f-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --f-display: 'Omnes Display', 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --display-case: uppercase; /* Bebas Neue was all-caps; keep that look with Omnes */
+  --f-body: 'Omnes', 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --f-mono: 'Omnes', 'Inter', system-ui, sans-serif; /* labels: Omnes too (was JetBrains Mono) */
 
   /* Type scale (Bebas runs tall + narrow, so display sizes are generous) */
   --t-hero-line: clamp(28px, 3.4vw, 48px);   /* the single small hero line */

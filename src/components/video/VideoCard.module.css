@@ -82,7 +82,7 @@
 .client { font-size: 12.5px; color: var(--text-faint); text-align: right; }
 .title {
   margin-top: var(--s-2);
-  font-family: var(--f-display); font-weight: 400;
+  font-family: var(--f-display); text-transform: var(--display-case); font-weight: 400;
   font-size: var(--t-card); line-height: 1.05; letter-spacing: var(--tr-display);
   transition: color .35s;
 }

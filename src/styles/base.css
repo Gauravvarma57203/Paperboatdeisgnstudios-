@@ -21,7 +21,7 @@ input, textarea, select { font: inherit; color: inherit; }
 ::selection { background: var(--brand-blue); color: #fff; }
 :focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 3px; border-radius: 6px; }
 
-h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 400; letter-spacing: var(--tr-display); line-height: .95; }
+h1, h2, h3, h4 { font-family: var(--f-display); text-transform: var(--display-case); font-weight: 400; letter-spacing: var(--tr-display); line-height: .95; }
 
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 

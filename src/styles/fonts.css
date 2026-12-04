@@ -1,0 +1,15 @@
+/* Omnes, LOCAL PREVIEW ONLY (version-2). The .ttf files live in public/fonts/ and are git-ignored,
+   so they never reach GitHub or GitHub Pages; there the site falls back to Inter.
+   Before going live, swap these for licensed web files (.woff2) or an Adobe Fonts kit. */
+
+@font-face { font-family: 'Omnes'; src: url('/fonts/Omens%20Font/Omnes%20ExtraLight.ttf') format('truetype'); font-weight: 200; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Omnes'; src: url('/fonts/Omens%20Font/Omnes%20Light.ttf') format('truetype'); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Omnes'; src: url('/fonts/Omens%20Font/Omnes-Regular.ttf') format('truetype'); font-weight: 400 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Omnes'; src: url('/fonts/Omens%20Font/Omnes_ATT%20W02%20Italic%20Regular.ttf') format('truetype'); font-weight: 400 500; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Omnes'; src: url('/fonts/Omens%20Font/Omnes%20Semibold%20Regular.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Omnes'; src: url('/fonts/Omens%20Font/Omnes%20Bold%20Regular.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Omnes'; src: url('/fonts/Omens%20Font/Omnes%20Black.ttf') format('truetype'); font-weight: 800 900; font-style: normal; font-display: swap; }
+
+/* Display face for headings: same Omnes Semibold, scaled down because Omnes capitals are much
+   wider than the Bebas Neue the layout was designed for, so headings keep their line breaks. */
+@font-face { font-family: 'Omnes Display'; src: url('/fonts/Omens%20Font/Omnes%20Semibold%20Regular.ttf') format('truetype'); font-weight: 100 900; font-display: swap; size-adjust: 72%; }
